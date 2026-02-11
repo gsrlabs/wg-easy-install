@@ -59,7 +59,8 @@ echo "✅ Docker installation completed!"
 
 echo "📥 Cloning wg-easy repository..."
 
-INSTALL_DIR="$HOME/wg-easy"
+# Используем текущую директорию + wg-easy
+INSTALL_DIR="./wg-easy"
 
 if [ -d "$INSTALL_DIR" ]; then
   echo "⚠️ Directory $INSTALL_DIR already exists. Pulling latest changes..."
@@ -79,7 +80,6 @@ echo "⏳ Waiting a few seconds for container to start..."
 sleep 5
 
 if docker ps | grep -q wg-easy; then
-  # На домашнем сервере Web UI доступен по любому локальному IP или 0.0.0.0:51821
   LOCAL_IP=$(hostname -I | awk '{print $1}')
   echo ""
   echo "✅ wg-easy успешно запущен!"
@@ -91,5 +91,4 @@ else
   echo "docker logs wg-easy"
   exit 1
 fi
-
 
