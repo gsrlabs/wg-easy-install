@@ -1,10 +1,4 @@
-Отлично! Давай сделаем **чёткий README**, который покажет пользователю, как полностью автоматизировать установку и запуск wg-easy на домашнем или удалённом сервере **одним скриптом**.
 
----
-
-# 📖 README.md
-
-````markdown
 # 🟢 WG-Easy Auto Installer
 
 Автоматическая установка и запуск **wg-easy v15** на Ubuntu Server (домашний или VPS) одним скриптом.
@@ -25,31 +19,28 @@
 ---
 
 ## 🔑 Подключение к серверу
+- Откройте терминал на своём компьютере.
+- Подключитесь к серверу через SSH:
 
 ```bash
 ssh root@IP_ВАШЕГО_СЕРВЕРА
 ```
 
-Подтверждаем ключ сервера:
+- Подтверждаем ключ сервера:
+
 ```bash
 ...
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 ```
 
-1️⃣ Откройте терминал на своём компьютере.  
-2️⃣ Подключитесь к серверу через SSH:
-
-- Подтверждаем ключ сервера:
-
-```bash
-ssh root@IP_ВАШЕГО_СЕРВЕРА
+Введите пароль root пользователя сервера, когда его запросит терминал.
 
 ## 🚀 Быстрый старт
 
 Просто выполните команду:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/gsrlabs/wg-easy-install/main/setup.sh | bash
+curl -fsSL https://github.com/gsrlabs/wg-easy-install/raw/main/install.sh | sudo sh
 ````
 
 Скрипт сделает всё автоматически:
@@ -133,5 +124,4 @@ http://localhost:51821
 * Документация wg-easy: [https://wg-easy.github.io](https://wg-easy.github.io)
 
 ---
-
 
