@@ -56,10 +56,40 @@ docker --version
 docker compose version
 
 echo "✅ Docker installation completed!"
-echo ""
-echo "⚠️ IMPORTANT:"
-echo "Log out and log back in (or reboot) to apply docker group permissions."
-echo ""
-echo "Run this to test:"
-echo "docker run hello-world"
+
+echo "📥 Cloning wg-easy repository..."
+
+INSTALL_DIR="$HOME/wg-easy"
+
+if [ -d "$INSTALL_DIR" ]; then
+  echo "⚠️ Directory $INSTALL_DIR already exists. Pulling latest changes..."
+  cd "$INSTALL_DIR"
+  git pull
+else
+  git clone https://github.com/gsrlabs/wg-easy-install.git "$INSTALL_DIR"
+  cd "$INSTALL_DIR"
+fi
+
+echo "🚀 Starting wg-easy container..."
+
+docker compose pull
+docker compose up -d
+
+echo "⏳ Waiting a few seconds for container to start..."
+sleep 5
+
+if docker ps | grep -q wg-easy; then
+  # На домашнем сервере Web UI доступен по любому локальному IP или 0.0.0.0:51821
+  LOCAL_IP=$(hostname -I | awk '{print $1}')
+  echo ""
+  echo "✅ wg-easy успешно запущен!"
+  echo "🌍 Web UI:"
+  echo "http://$LOCAL_IP:51821"
+  echo ""
+else
+  echo "❌ Ошибка запуска контейнера. Проверьте логи:"
+  echo "docker logs wg-easy"
+  exit 1
+fi
+
 
