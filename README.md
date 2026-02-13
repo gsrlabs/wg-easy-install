@@ -121,7 +121,7 @@ http://localhost:51821
 
 ## ✅ Поддержка
 
-* Документация wg-easy: [https://wg-easy.github.io](https://wg-easy.github.io)
+* Документация wg-easy: [https://wg-easy.github.io](https://github.com/wg-easy/wg-easy)
 
 ---
 
